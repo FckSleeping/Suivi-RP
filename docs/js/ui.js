@@ -70,10 +70,12 @@
   // ------------------------------------------------------------------ composants
   function pill(c) {
     if (!c) return h("span", { class: "pill pill-empty" }, "—");
-    const bg = c.color || "#999999", t = pillText(bg, c.text_color);
+    const bg = c.color || "#999999";
+    // fond + bordure = couleur du perso + alpha 3c (ex. #b95bb3 -> #b95bb33c)
+    const tint = /^#[0-9a-f]{6}$/i.test(bg) ? `;--pill-tint:${bg}3c` : "";
     return h("span", {
       class: "pill pill-char" + (c.auto ? " pill-auto" : ""),
-      style: `--pill-bg:${bg};--pill-text:${t.text};--pill-shadow:${t.shadow}`,
+      style: `--pill-bg:${bg}${tint}`,
       title: c.auto ? "Reconnu d’après les messages du sujet" : "",
     }, c.name);
   }
