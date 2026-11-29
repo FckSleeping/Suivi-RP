@@ -79,19 +79,19 @@
    "text_color": "#418ba7"
   },
   "c21": {
-   "color": "lightcoral",
+   "color": "#f08080",
    "name": "Léo",
    "player": "fcksleeping",
    "text_color": "#cf3232"
   },
   "c22": {
-   "color": "lightgreen",
+   "color": "#81e581",
    "name": "Apolonia",
    "player": "fcksleeping",
    "text_color": "#439f43"
   },
   "c23": {
-   "color": "skyblue",
+   "color": "#87ceeb",
    "name": "Arsène",
    "player": "fcksleeping",
    "text_color": "#4695b5"
@@ -109,7 +109,7 @@
    "text_color": "#589782"
   },
   "c26": {
-   "color": "crimson",
+   "color": "#ed143d",
    "name": "Jewell",
    "player": "fcksleeping",
    "text_color": "#8d000f"
@@ -139,7 +139,7 @@
    "text_color": "#755ca9"
   },
   "c30": {
-   "color": "darkred",
+   "color": "#8b0000",
    "name": "Wade",
    "player": "fcksleeping",
    "text_color": "#c34e4e"
