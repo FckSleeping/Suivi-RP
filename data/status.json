@@ -1,15 +1,10 @@
 {
  "archived_read": 0,
- "errors": [
-  {
-   "what": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-   "where": "t30"
-  }
- ],
- "last_run": "2026-12-05T16:01:10Z",
- "ok": false,
+ "errors": [],
+ "last_run": "2026-12-05T16:30:59Z",
+ "ok": true,
  "schema": 2,
- "topics_read": 20,
+ "topics_read": 21,
  "topics_total": 56,
  "topics_with_new_reply": 0
 }
