@@ -1,10 +1,15 @@
 {
  "archived_read": 0,
- "errors": [],
- "last_run": "2026-12-06T04:31:03Z",
- "ok": true,
+ "errors": [
+  {
+   "what": "RuntimeError: http_504",
+   "where": "t203"
+  }
+ ],
+ "last_run": "2026-12-06T09:01:13Z",
+ "ok": false,
  "schema": 2,
- "topics_read": 21,
+ "topics_read": 20,
  "topics_total": 56,
  "topics_with_new_reply": 0
 }
