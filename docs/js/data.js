@@ -20,7 +20,7 @@
 
   const norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   RP.norm = norm;
-  const emptyManual = () => ({ schema: 2, characters: {}, topics: {}, ships: {}, tropes: {}, seen: {} });
+  const emptyManual = () => ({ schema: 2, characters: {}, topics: {}, ships: {}, tropes: {}, tools: {}, seen: {} });
 
   function sortKeys(v) {
     if (Array.isArray(v)) return v.map(sortKeys);
@@ -93,7 +93,7 @@
   function apply(d) {
     const m = Object.assign(emptyManual(), d.manual);
     ["forum_rules", "forum_names", "replacements"].forEach((k) => delete m[k]); // anciens reglages abandonnes
-    ["characters", "topics", "ships", "tropes", "seen"].forEach((k) => (m[k] = m[k] && typeof m[k] === "object" ? m[k] : {}));
+    ["characters", "topics", "ships", "tropes", "tools", "seen"].forEach((k) => (m[k] = m[k] && typeof m[k] === "object" ? m[k] : {}));
     m.schema = 2;
     // Tolerance aux modifications faites a la main dans manual.json
     const playerKey = (v) => { const s = norm(v); const p = C.players.find((x) => norm(x.key) === s || norm(x.label) === s); return p ? p.key : v; };
@@ -112,6 +112,7 @@
       else Object.keys(e.chars).forEach((p) => { const k = playerKey(p); if (k !== p) { e.chars[k] = e.chars[p]; delete e.chars[p]; } });
     });
     Object.keys(m.tropes).forEach((id) => { const t = m.tropes[id]; if (!t || typeof t !== "object" || Array.isArray(t)) delete m.tropes[id]; });
+    Object.keys(m.tools).forEach((id) => { const t = m.tools[id]; if (!t || typeof t !== "object" || Array.isArray(t)) delete m.tools[id]; });
     d.forum.topics = d.forum.topics || {};
     Object.assign(state, { forum: d.forum, manual: m, base: JSON.parse(JSON.stringify(m)), status: d.status, source: d.source, dirty: 0, error: "", saveStatus: "", saveError: "" });
     emit();
@@ -390,6 +391,30 @@
   };
   RP.deleteTrope = (id) => { delete state.manual.tropes[id]; touch(); };
 
+  // ------------------------------------------------------------------ outils (liens vers d'autres pages)
+  // { order, name, url, desc }. Seules les adresses http(s) sont acceptees, y compris dans un manual.json modifie a la main.
+  RP.toolUrl = (v) => {
+    let s = String(v == null ? "" : v).trim();
+    if (!s) return "";
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = "https://" + s;
+    try { const u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname.includes(".") ? u.href : ""; } catch (e) { return ""; }
+  };
+  RP.tools = () => Object.entries(state.manual.tools)
+    .map(([id, t]) => ({ id, order: t.order || 0, name: t.name == null ? "" : String(t.name), desc: t.desc == null ? "" : String(t.desc), url: RP.toolUrl(t.url) }))
+    .sort((a, b) => a.order - b.order);
+  RP.saveTool = (id, f) => {
+    const name = (f.name || "").trim(), url = RP.toolUrl(f.url);
+    if (!name) return "Donnez un nom à l’outil.";
+    if (!url) return "Collez une adresse complète, par exemple https://…";
+    if (!id) id = nextId("o", state.manual.tools);
+    const prev = state.manual.tools[id] || {};
+    const order = prev.order || Math.max(0, ...Object.values(state.manual.tools).map((t) => t.order || 0)) + 1;
+    state.manual.tools[id] = clean({ order, name, url, desc: (f.desc || "").trim() });
+    touch();
+    return "";
+  };
+  RP.deleteTool = (id) => { delete state.manual.tools[id]; touch(); };
+
   RP.deleteTopic = (id) => { delete state.manual.topics[id]; touch(); };
 
   RP.addCharacters = (names, player) => {
@@ -431,7 +456,7 @@
   function merge3(base, local, remote) {
     const out = JSON.parse(JSON.stringify(remote));
     out.schema = 2;
-    ["characters", "topics", "ships", "tropes", "seen"].forEach((col) => {
+    ["characters", "topics", "ships", "tropes", "tools", "seen"].forEach((col) => {
       const b = base[col] || {}, l = local[col] || {}, r = (out[col] = out[col] || {});
       new Set([...Object.keys(b), ...Object.keys(l)]).forEach((k) => {
         if (JSON.stringify(l[k]) !== JSON.stringify(b[k])) { if (l[k] === undefined) delete r[k]; else r[k] = l[k]; }

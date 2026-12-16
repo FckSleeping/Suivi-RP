@@ -427,4 +427,23 @@ td.cell-actions .btn { margin-left: 0.25rem; }
 .trope-state[data-state="waiting"] { background-color: var(--trope-waiting-bg); color: var(--trope-waiting-text); }
 .trope-state option { color: var(--text); background: var(--bg); }
 
+/* ==========================================================================
+   OUTILS (onglet de liens vers d'autres pages) - rien d'existant n'est modifie
+   ========================================================================== */
+.tools-bar { justify-content: flex-end; }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space); }
+.tool-card { position: relative; display: flex; flex-direction: column; margin: 0; transition: transform var(--transition), background var(--transition); }
+.tool-card:hover { transform: translateY(-3px); background: var(--glass-strong); }
+.tool-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.tool-head .card-title { min-width: 0; margin: 0.3rem 0 0; overflow-wrap: anywhere; }
+.tool-link { color: var(--text); text-decoration: none; }
+.tool-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }   /* toute la carte est cliquable */
+.tool-link:focus-visible { outline: none; }
+.tool-link:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tool-card:hover .tool-link { color: var(--accent); }
+.tool-actions { position: relative; z-index: 1; display: flex; flex: none; gap: 0.35rem; }
+.tool-desc { margin: 0.4rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.tool-host { margin: auto 0 0; padding-top: 0.8rem; color: var(--accent); font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .tool-card { transition: none; } }
+
 .ship-card .item-meta{display: none;}

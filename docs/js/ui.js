@@ -39,6 +39,7 @@
     branch: '<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6"/><path d="M18 10.2c0 4-5 3.5-10.5 7"/>',
     undo: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     settings: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    tools: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75h6.5"/>',
     tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
   };
   function icon(name) {
@@ -345,6 +346,54 @@
       h("div", { class: "dialog-actions" },
         btn("Annuler", closeDialog),
         btn("Supprimer", () => { closeDialog(); RP.deleteTrope(t.id); }, "btn-primary btn-danger"))));
+  }
+
+  // ------------------------------------------------------------------ OUTILS (liens vers d'autres pages)
+  function tools() {
+    const all = RP.tools();
+    const bar = h("div", { class: "filters tools-bar" }, btn("Ajouter un outil", () => toolDialog(), "btn-primary", "plus"));
+    if (!all.length) return [bar, h("section", { class: "card empty-box" }, empty("Aucun outil pour l’instant : ajoutez par exemple le lien de la cartographie."))];
+    return [bar, h("div", { class: "tools-grid" }, all.map((t) => h("article", { class: "card tool-card" },
+      h("div", { class: "tool-head" },
+        h("h2", { class: "card-title" }, t.url
+          ? h("a", { class: "tool-link", href: t.url, target: "_blank", rel: "noopener noreferrer" }, t.name || t.url)
+          : t.name || "(sans nom)"),
+        h("span", { class: "tool-actions" },
+          iconBtn("pencil", `Modifier ${t.name}`, () => toolDialog(t.id), "btn-small"),
+          iconBtn("trash", `Supprimer ${t.name}`, () => confirmDeleteTool(t), "btn-small btn-danger"))),
+      t.desc ? h("p", { class: "tool-desc" }, t.desc) : null,
+      h("p", { class: t.url ? "tool-host" : "error" }, t.url ? new URL(t.url).hostname.replace(/^www\./, "") : "Adresse à corriger"))))];
+  }
+
+  function toolDialog(id) {
+    const e = id ? S.manual.tools[id] || {} : {};
+    const name = h("input", { class: "field-input", type: "text", value: e.name || "", placeholder: "Cartographie RP" });
+    const url = h("input", { class: "field-input", type: "url", value: e.url || "", placeholder: "https://…" });
+    const desc = h("input", { class: "field-input", type: "text", value: e.desc || "", placeholder: "Facultatif : à quoi il sert" });
+    const err = h("p", { class: "error", hidden: true });
+    const submit = (ev) => {
+      ev.preventDefault();
+      const msg = RP.saveTool(id, { name: name.value, url: url.value, desc: desc.value });
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      closeDialog();
+    };
+    openDialog(id ? "Modifier cet outil" : "Ajouter un outil", h("form", { class: "form", novalidate: true, onsubmit: submit },
+      h("label", { class: "field" }, h("span", { class: "field-label" }, "Nom"), name),
+      h("label", { class: "field" }, h("span", { class: "field-label" }, "Lien"), url),
+      h("label", { class: "field" }, h("span", { class: "field-label" }, "Description courte"), desc),
+      err,
+      h("div", { class: "dialog-actions" },
+        btn("Annuler", closeDialog),
+        h("button", { type: "submit", class: "btn btn-primary" }, id ? "Enregistrer" : "Ajouter"))));
+  }
+
+  function confirmDeleteTool(t) {
+    openDialog("Supprimer cet outil ?", h("div", {},
+      h("p", {}, h("strong", {}, t.name)),
+      h("p", { class: "hint" }, "Seul le lien est retiré de cette liste. La page elle-même n’est pas touchée."),
+      h("div", { class: "dialog-actions" },
+        btn("Annuler", closeDialog),
+        btn("Supprimer", () => { closeDialog(); RP.deleteTool(t.id); }, "btn-primary btn-danger"))));
   }
 
   // ------------------------------------------------------------------ ARCHIVES (par ship, du plus ancien au plus recent)
@@ -829,7 +878,7 @@
     return out;
   }
 
-  RP.views = { dashboard, tropes, archives, settings: settingsView };
+  RP.views = { dashboard, tropes, archives, tools, settings: settingsView };
   RP.h = h; RP.btn = btn;
   RP.sourceForm = sourceForm;
 })();

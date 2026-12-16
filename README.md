@@ -27,7 +27,7 @@ Les identifiants du compte de lecture ne sont JAMAIS dans le code. Ils sont dans
 (Settings > Secrets and variables > Actions) : `FORUM_USER` et `FORUM_PASSWORD`.
 
 ## Utiliser la page
-Quatre onglets : Tableau de bord, Tropes, Archives, Parametres.
+Cinq onglets : Tableau de bord, Tropes, Archives, Outils, Parametres.
 - **Tableau de bord** : deux compteurs en haut (« Au tour de Fanny », « Au tour d'Ambre »), puis la liste des RP :
   « Ajouter un RP » = coller le lien du sujet, choisir le personnage de chacune, cocher NSFW si besoin. Le titre est repris
   du lien (modifiable). Un RP sans lien (pas encore commence) est possible. Colonne « Etat » = a qui le tour, toujours deduit de
@@ -65,6 +65,8 @@ Quatre onglets : Tableau de bord, Tropes, Archives, Parametres.
 - **RP « hors ship »** : case a cocher quand on archive ou modifie un RP archive. Un RP entre deux personnages qui ne forment
   pas une ship (ex. Leo x Maeve, alors que Leo est avec Felicy et Maeve avec Wade) apparait dans le bloc de CHACUN de ses
   deux personnages, avec une petite icone de branche ; un personnage sans aucune ship a un bloc a son nom.
+- **Outils** : des liens vers d'autres pages (cartographie, generateur de fiche...). Chaque outil a un nom, un lien et une
+  description facultative ; un clic sur la carte l'ouvre dans un nouvel onglet. Seules les adresses http(s) sont acceptees.
 - **Parametres** : en premier la section **Personnages** (ajout de plusieurs noms d'un coup, joueuse, couleur de fond et de texte,
   suppression), puis le dernier controle du forum, la connexion a GitHub, le lien d'installation et la copie de `manual.json`.
   Les anciennes adresses `#/rp` et `#/characters` redirigent vers ces deux pages.
@@ -170,5 +172,6 @@ Un nouveau RP recoit son etat (« a qui le tour ») a la prochaine synchro, soit
 - `ships` : `{"id_perso_Fanny|id_perso_Ambre": {name, color, banner, banner_crop (« x,y,zoom »), gif1, gif2, declared, text_color}}`
   (`declared` : ship creee a l'avance ; `text_color` : couleur du texte de la pastille du ship dans l'onglet Tropes) :
   personnalisation des blocs d'archives et des pastilles de tropes
+- `tools` : `{id: {order, name, url, desc}}`, les liens de l'onglet Outils
 - `tropes` : `{id: {order, name, desc, status, ship}}` (`status` : cle d'un etat de `tropeStatuses`, ex. `used` / `waiting` ;
   `ship` : cle de ship « id_perso_Fanny|id_perso_Ambre », une moitie peut manquer)
