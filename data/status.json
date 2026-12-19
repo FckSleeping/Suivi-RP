@@ -1,10 +1,15 @@
 {
  "archived_read": 0,
- "errors": [],
- "last_run": "2026-12-19T07:31:05Z",
- "ok": true,
+ "errors": [
+  {
+   "what": "ReadTimeout: HTTPSConnectionPool(host='sweeter-weather.forumactif.com', port=443): Read timed out. (read timeout=30)",
+   "where": "t219"
+  }
+ ],
+ "last_run": "2026-12-19T08:31:07Z",
+ "ok": false,
  "schema": 2,
- "topics_read": 21,
+ "topics_read": 20,
  "topics_total": 56,
  "topics_with_new_reply": 0
 }
