@@ -1,10 +1,27 @@
 {
  "archived_read": 0,
- "errors": [],
- "last_run": "2026-12-20T20:01:14Z",
- "ok": true,
+ "errors": [
+  {
+   "what": "ConnectionError: HTTPSConnectionPool(host='sweeter-weather.forumactif.com', port=443): Read timed out.",
+   "where": "t195"
+  },
+  {
+   "what": "ConnectionError: HTTPSConnectionPool(host='sweeter-weather.forumactif.com', port=443): Read timed out.",
+   "where": "t203"
+  },
+  {
+   "what": "ReadTimeout: HTTPSConnectionPool(host='sweeter-weather.forumactif.com', port=443): Read timed out. (read timeout=30)",
+   "where": "t215"
+  },
+  {
+   "what": "ConnectionError: HTTPSConnectionPool(host='sweeter-weather.forumactif.com', port=443): Read timed out.",
+   "where": "t214"
+  }
+ ],
+ "last_run": "2026-12-20T22:01:14Z",
+ "ok": false,
  "schema": 2,
- "topics_read": 21,
+ "topics_read": 17,
  "topics_total": 56,
  "topics_with_new_reply": 0
 }
